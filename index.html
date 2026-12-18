@@ -1,112 +1,477 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kurt Cengiz Portfolio</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurt Cengiz · Développeur Full Stack & Lead technique</title>
+<meta name="description" content="Kurt Cengiz, développeur Full Stack et lead technique à Genève. Créateur de MonJobFrontalier et GiftClash, IA générative et agents autonomes.">
+<meta property="og:title" content="Kurt Cengiz · Développeur Full Stack & Lead technique">
+<meta property="og:description" content="Je conçois des produits web de bout en bout et je les mets en production. MonJobFrontalier, GiftClash, Centinel, studio de jeux par IA.">
+<meta property="og:image" content="https://cengizbot.github.io/cengizDev/img/mjf-home.webp">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0b10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0b10'/%3E%3Ctext x='50%25' y='56%25' font-family='Arial' font-weight='700' font-size='28' fill='%237cf2d4' text-anchor='middle' dominant-baseline='middle'%3EKC%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0a0b10; --bg2:#10121a; --card:#141722; --line:#232838; --ink:#eef1f8; --muted:#9aa3b8; --dim:#6b7489;
+  --a1:#7cf2d4; --a2:#7b8cff; --a3:#ff7ab6;
+  --grad:linear-gradient(120deg,var(--a1),var(--a2) 55%,var(--a3));
+  --r:18px; --max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:24px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+:focus-visible{outline:2px solid var(--a1);outline-offset:3px;border-radius:6px}
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+/* fond */
+.glow{position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(600px 400px at 12% -5%,rgba(123,140,255,.18),transparent 70%),
+             radial-gradient(500px 380px at 95% 10%,rgba(124,242,212,.12),transparent 70%),
+             radial-gradient(700px 500px at 50% 110%,rgba(255,122,182,.08),transparent 70%)}
+.grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 65%)}
 
-    <style>
-        /* Curseur clignotant */
-        .cursor {
-            display: inline-block;
-            color: #00ffea;
-            font-weight: bold;
-            margin-left: 2px;
-        }
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(10,11,16,.72);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.scrolled{border-bottom-color:var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{font-weight:800;letter-spacing:-.02em;text-decoration:none;font-size:18px}
+.logo span{color:var(--a1)}
+.links{display:flex;gap:24px;margin-left:auto}
+.links a{color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:500;transition:color .2s}
+.links a:hover,.links a.on{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-weight:600;font-size:14.5px;text-decoration:none;border:1px solid var(--line);transition:transform .2s,background .2s,border-color .2s;cursor:pointer;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);border-color:#3a4157}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary:hover{background:#fff}
+.btn svg{width:17px;height:17px}
 
-        @keyframes blink {
+/* hero */
+.hero{padding-block:110px 70px}
+.tag{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:13.5px;background:rgba(20,23,34,.6)}
+.dot{width:8px;height:8px;border-radius:50%;background:#3ee08f;box-shadow:0 0 0 4px rgba(62,224,143,.15);animation:pulse 2.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(62,224,143,0)}}
+h1{font-size:clamp(42px,7vw,84px);line-height:1.02;letter-spacing:-.045em;margin:26px 0 22px;font-weight:800}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:640px;margin:0 0 34px}
+.lead strong{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:72px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.stat{background:var(--bg2);padding:26px 24px}
+.stat b{display:block;font-size:34px;letter-spacing:-.03em;line-height:1.1}
+.stat span{color:var(--muted);font-size:14px}
 
-            0%,
-            50%,
-            100% {
-                opacity: 1;
-            }
+/* sections */
+section{padding-block:90px}
+#competences{padding-top:60px}
+.kicker{color:var(--a1);font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px}
+h2{font-size:clamp(32px,4.2vw,50px);letter-spacing:-.035em;line-height:1.08;margin:0 0 16px;font-weight:800}
+.sub{color:var(--muted);max-width:620px;margin:0 0 54px;font-size:17px}
 
-            25%,
-            75% {
-                opacity: 0;
-            }
-        }
+/* projets */
+.project{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
+.project:nth-of-type(even) .media{order:2}
+.media{position:relative}
+.frame{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 30px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.02)}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:#11131c}
+.bar i{width:10px;height:10px;border-radius:50%;background:#2c3244}
+.bar small{margin-left:10px;color:var(--dim);font-size:12px;font-family:ui-monospace,Consolas,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shot{aspect-ratio:16/10;position:relative;cursor:zoom-in;background:#0d0f16}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .45s}
+.shot img.on{opacity:1}
+.thumbs{display:flex;gap:10px;margin-top:14px}
+.thumbs button{flex:1;padding:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:none;cursor:pointer;aspect-ratio:16/10;opacity:.55;transition:opacity .2s,border-color .2s,transform .2s}
+.thumbs button:hover{opacity:.85;transform:translateY(-2px)}
+.thumbs button.on{opacity:1;border-color:var(--a1)}
+.thumbs img{width:100%;height:100%;object-fit:cover;object-position:top}
+.ptag{display:inline-block;font-size:12.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);padding:4px 11px;border-radius:999px;margin-bottom:16px}
+.ptag.live{color:#3ee08f;border-color:rgba(62,224,143,.35)}
+.project h3{font-size:clamp(28px,3vw,38px);letter-spacing:-.03em;margin:0 0 6px;line-height:1.1}
+.project .role{color:var(--dim);font-size:14.5px;margin:0 0 18px}
+.project p.desc{color:var(--muted);margin:0 0 22px}
+.kpis{display:flex;gap:28px;margin:0 0 22px;flex-wrap:wrap}
+.kpis b{display:block;font-size:30px;letter-spacing:-.03em;line-height:1.1}
+.kpis span{font-size:13px;color:var(--muted)}
+.feats{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:9px}
+.feats li{padding-left:26px;position:relative;color:#c9cfdd;font-size:15px}
+.feats li::before{content:"";position:absolute;left:2px;top:9px;width:12px;height:6px;border-left:2px solid var(--a1);border-bottom:2px solid var(--a1);transform:rotate(-45deg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.chips span{font-size:12.5px;padding:5px 11px;border-radius:8px;background:var(--card);border:1px solid var(--line);color:#c3cadb}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;color:var(--a1)}
+.link:hover{text-decoration:underline;text-underline-offset:4px}
+.link svg{width:16px;height:16px;transition:transform .2s}
+.link:hover svg{transform:translate(2px,-2px)}
 
-        .animate-blink {
-            animation: blink 1s infinite;
-        }
+/* expérience */
+.timeline{display:grid;gap:14px}
+.job{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:28px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(180deg,var(--card),var(--bg2));transition:border-color .25s,transform .25s}
+.job:hover{border-color:#343b52;transform:translateY(-2px)}
+.job .when{color:var(--dim);font-size:14px;font-weight:600}
+.job .when em{display:block;font-style:normal;color:var(--muted);font-weight:400;margin-top:2px}
+.job h3{margin:0 0 4px;font-size:20px;letter-spacing:-.02em}
+.job h3 small{color:var(--a1);font-weight:600;font-size:15px}
+.job .ctx{color:var(--muted);margin:0 0 10px;font-size:15px}
+.job ul{margin:0;padding-left:18px;color:#c3cadb;font-size:15px}
+.job li{margin:4px 0}
 
-        /* Background decorative shapes */
-        .shape {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(120px);
-            opacity: 0.6;
-            z-index: -1;
-        }
-    </style>
+/* compétences */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sk{padding:26px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.sk.wide{grid-column:span 3;background:linear-gradient(135deg,rgba(124,242,212,.08),rgba(123,140,255,.08) 50%,rgba(255,122,182,.06));border-color:#2c3550}
+.sk h3{margin:0 0 14px;font-size:16px;display:flex;align-items:center;gap:10px}
+.sk h3 i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#1c2030;font-style:normal;font-size:15px}
+.sk .chips{margin:0}
+
+/* formation */
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;margin-bottom:10px}
+.edu div{padding:22px 24px;border:1px solid var(--line);border-radius:var(--r)}
+.edu b{display:block;margin-bottom:4px}
+.edu span{color:var(--muted);font-size:14.5px}
+
+/* contact */
+.contact{text-align:center;padding-block:110px 120px}
+.contact h2{font-size:clamp(36px,5.5vw,68px)}
+.contact .sub{margin:0 auto 38px}
+.contact .cta{justify-content:center}
+.mail{font-size:clamp(18px,2.4vw,24px);font-weight:600;text-decoration:none;display:inline-block;margin-bottom:34px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.mail:hover{border-color:var(--a1)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:min(1300px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(5,6,10,.88);backdrop-filter:blur(6px)}
+dialog img{max-height:88vh;width:auto;margin:auto;border-radius:12px;border:1px solid var(--line)}
+dialog button{position:fixed;top:18px;right:22px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+
+/* apparition */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+@media (max-width:900px){
+  .links{display:none}
+  .hero{padding-block:70px 40px}
+  .stats{grid-template-columns:repeat(2,1fr);margin-top:50px}
+  .project{grid-template-columns:1fr;gap:30px;padding:44px 0}
+  .project:nth-of-type(even) .media{order:0}
+  .job{grid-template-columns:1fr;gap:10px;padding:22px}
+  .skills,.edu{grid-template-columns:1fr}
+  .sk.wide{grid-column:auto}
+  section{padding-block:64px}
+}
+@media (max-width:480px){nav .btn span{display:none}nav .btn{padding:10px 13px}}
+</style>
 </head>
+<body>
+<div class="glow"></div><div class="grid-bg"></div>
 
-<body class="bg-gray-900 text-white min-h-screen relative overflow-hidden flex items-center justify-center">
-
-    <!-- Decorative shapes -->
-    <div class="shape bg-purple-500 w-72 h-72 top-[-80px] left-[-60px]"></div>
-    <div class="shape bg-teal-400 w-96 h-96 bottom-[-120px] right-[-80px]"></div>
-    <div class="shape bg-pink-500 w-56 h-56 top-[200px] right-[-60px]"></div>
-
-    <div class="text-center px-4 sm:px-6 lg:px-8 max-w-2xl space-y-12 relative z-10">
-        <!-- Nom et prénom -->
-        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold">
-            Kurt Cengiz
-        </h1>
-
-        <!-- Description avec typewriter -->
-        <div class="mx-auto max-w-full sm:max-w-[350px] md:max-w-[600px] break-words text-left">
-            <p id="description" class="text-center text-gray-300 text-base sm:text-lg md:text-xl inline-block"></p>
-            <span class="cursor animate-blink" id="cursor">|</span>
-        </div>
-
-        <!-- Boutons -->
-        <div class="flex flex-col sm:flex-row justify-center gap-6 mt-8">
-            <a href="cv.pdf" target="_blank"
-                class="flex justify-center items-center gap-2 bg-blue-700 hover:bg-blue-600 text-white font-semibold py-3 px-8 rounded transition-all duration-300 w-full max-w-xs mx-auto">
-                <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                    <path
-                        d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 1.5L18.5 9H13V3.5zM8 13h8v2H8v-2zm0 4h8v2H8v-2z" />
-                </svg>
-                <span class="truncate text-center">Download CV</span>
-            </a>
-
-            <a href="https://github.com/cengizBot" target="_blank"
-                class="flex justify-center items-center gap-2 bg-red-600 hover:bg-red-500 text-white font-semibold py-3 px-8 rounded transition-all duration-300 w-full max-w-xs mx-auto">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                    <path fill-rule="evenodd" clip-rule="evenodd"
-                        d="M12 0C5.372 0 0 5.372 0 12c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.26.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.838 1.237 1.838 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.76-1.605-2.665-.303-5.466-1.334-5.466-5.933 0-1.31.47-2.382 1.236-3.222-.124-.303-.536-1.523.116-3.176 0 0 1.008-.322 3.3 1.23a11.5 11.5 0 013.003-.404c1.018.005 2.043.137 3.002.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.873.118 3.176.77.84 1.235 1.912 1.235 3.222 0 4.61-2.804 5.625-5.475 5.921.43.372.814 1.102.814 2.222 0 1.604-.014 2.896-.014 3.287 0 .32.216.694.825.576C20.565 21.796 24 17.303 24 12c0-6.628-5.373-12-12-12z" />
-                </svg>
-                <span class="truncate text-center">GitHub</span>
-            </a>
-        </div>
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Kurt Cengiz<span>.</span></a>
+    <div class="links">
+      <a href="#projets">Projets</a>
+      <a href="#experience">Expérience</a>
+      <a href="#competences">Compétences</a>
+      <a href="#contact">Contact</a>
     </div>
+    <a class="btn primary" href="cv.pdf" download="CV-Kurt-Cengiz.pdf">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg><span>Télécharger le CV</span>
+    </a>
+  </div>
+</nav>
 
-    <script>
-        const text = "Passionate developer 🖥️, always seeking new skills. 🧰 I consider myself a versatile, curious, and autonomous toolkit.";
-        const description = document.getElementById("description");
-        const cursor = document.getElementById("cursor");
-        let index = 0;
+<main id="top">
+<header class="hero wrap">
+  <div class="rv">
+    <span class="tag"><span class="dot"></span>Genève · Frontalier, Permis G · Ouvert aux opportunités</span>
+    <h1>Je conçois des produits web<br><span class="grad">et je les mets en production.</span></h1>
+    <p class="lead">Développeur <strong>Full Stack</strong> et <strong>lead technique</strong> depuis plus de 7 ans. Le jour, je mène le développement de plateformes de comptabilité et de fiscalité en Suisse. Le soir, je lance mes propres produits, avec l'<strong>IA générative</strong> au cœur de ma façon de construire.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projets">Voir mes projets</a>
+      <a class="btn" href="cv.pdf" download="CV-Kurt-Cengiz.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Télécharger le CV (PDF)</a>
+    </div>
+  </div>
+  <div class="stats rv">
+    <div class="stat"><b data-count="7" data-suffix="+">7+</b><span>années d'expérience</span></div>
+    <div class="stat"><b data-count="859">859</b><span>inscrits sur MonJobFrontalier</span></div>
+    <div class="stat"><b data-count="42377" data-sep="1">42 377</b><span>offres d'emploi agrégées</span></div>
+    <div class="stat"><b data-count="4">4</b><span>projets personnels</span></div>
+  </div>
+</header>
 
-        function typeWriter() {
-            if (index < text.length) {
-                const span = document.createElement('span');
-                span.textContent = text.charAt(index);
-                description.appendChild(span);
-                index++;
-                description.appendChild(cursor); // garde le curseur à la fin
-                setTimeout(typeWriter, 50);
-            }
-        }
+<section id="projets" class="wrap">
+  <div class="rv">
+    <p class="kicker">Projets personnels</p>
+    <h2>Des produits réels,<br>avec de vrais utilisateurs.</h2>
+    <p class="sub">Conçus, développés, hébergés et exploités seul, de l'idée au paiement en ligne. Cliquez sur une capture pour l'agrandir.</p>
+  </div>
 
-        typeWriter();
-    </script>
+  <article class="project rv">
+    <div class="media">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><small>monjobfrontalier.com</small></div>
+        <div class="shot">
+          <img class="on" src="img/mjf-home.webp" alt="Page d'accueil de MonJobFrontalier : recherche d'offres d'emploi en Suisse" decoding="async">
+          <img src="img/mjf-offres.webp" alt="Liste des offres d'emploi avec filtres" loading="lazy" decoding="async">
+          <img src="img/mjf-carte.webp" alt="Carte des employeurs suisses" loading="lazy" decoding="async">
+          <img src="img/mjf-cv.webp" alt="Créateur de CV au format suisse" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="thumbs">
+        <button class="on" aria-label="Accueil"><img src="img/mjf-home.webp" alt="" loading="lazy" decoding="async"></button>
+        <button aria-label="Offres"><img src="img/mjf-offres.webp" alt="" loading="lazy" decoding="async"></button>
+        <button aria-label="Carte"><img src="img/mjf-carte.webp" alt="" loading="lazy" decoding="async"></button>
+        <button aria-label="CV"><img src="img/mjf-cv.webp" alt="" loading="lazy" decoding="async"></button>
+      </div>
+    </div>
+    <div>
+      <span class="ptag live">● En production depuis mai 2026</span>
+      <h3>MonJobFrontalier</h3>
+      <p class="role">Fondateur · Développeur Full Stack</p>
+      <p class="desc">La plateforme d'emploi des frontaliers en Suisse : toutes les offres réunies au même endroit, mises à jour toutes les 2 heures.</p>
+      <div class="kpis">
+        <div><b>859</b><span>inscrits</span></div>
+        <div><b>16</b><span>abonnés Premium au total</span></div>
+        <div><b>28</b><span>sources agrégées</span></div>
+      </div>
+      <ul class="feats">
+        <li>Collecte automatique des offres de 28 sources, recherche avancée et alertes</li>
+        <li>Analyse de CV par IA avec score de compatibilité ATS</li>
+        <li>Carte interactive de plus de 44 000 employeurs suisses</li>
+        <li>Abonnement Premium avec Stripe, hébergement sur VPS Linux</li>
+      </ul>
+      <div class="chips"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>Stripe</span><span>Docker</span></div>
+      <a class="link" href="https://monjobfrontalier.com" target="_blank" rel="noopener">Visiter monjobfrontalier.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+  </article>
+
+  <article class="project rv">
+    <div class="media">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><small>giftclash.com</small></div>
+        <div class="shot">
+          <img class="on" src="img/gc-home.webp" alt="Page d'accueil de GiftClash : jeux 3D pour les lives TikTok" decoding="async">
+          <img src="img/gc-jeux.webp" alt="Catalogue des 10 jeux GiftClash" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="thumbs">
+        <button class="on" aria-label="Accueil"><img src="img/gc-home.webp" alt="" loading="lazy" decoding="async"></button>
+        <button aria-label="Les jeux"><img src="img/gc-jeux.webp" alt="" loading="lazy" decoding="async"></button>
+      </div>
+    </div>
+    <div>
+      <span class="ptag live">● En production depuis décembre 2026</span>
+      <h3>GiftClash</h3>
+      <p class="role">Fondateur · Développeur Full Stack</p>
+      <p class="desc">Un SaaS de jeux 3D pour les lives TikTok : les cadeaux, likes et commentaires des spectateurs pilotent le jeu à l'écran, en temps réel, avec leur pseudo.</p>
+      <div class="kpis">
+        <div><b>10</b><span>jeux 3D</span></div>
+        <div><b>8</b><span>inscrits en 2 semaines</span></div>
+      </div>
+      <ul class="feats">
+        <li>Moteur de jeu 3D et serveur temps réel par WebSocket</li>
+        <li>Télécommande mobile pour le streamer, compatible OBS et TikTok LIVE Studio</li>
+        <li>Abonnements Stripe, parrainage, anti-fraude et back-office d'administration</li>
+        <li>Tests unitaires et end-to-end avant chaque mise en production</li>
+      </ul>
+      <div class="chips"><span>TypeScript</span><span>Node.js</span><span>Three.js</span><span>WebSocket</span><span>Next.js</span><span>Stripe</span><span>Playwright</span><span>Docker</span></div>
+      <a class="link" href="https://giftclash.com" target="_blank" rel="noopener">Visiter giftclash.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+  </article>
+
+  <article class="project rv">
+    <div class="media">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><small>Centinel · application privée</small></div>
+        <div class="shot">
+          <img class="on" src="img/centinel-equipe.webp" alt="Centinel : l'équipe de 5 agents IA et leurs réunions" decoding="async">
+          <img src="img/centinel-marche.webp" alt="Centinel : fiche d'une action avec cours et données" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="thumbs">
+        <button class="on" aria-label="Équipe d'agents IA"><img src="img/centinel-equipe.webp" alt="" loading="lazy" decoding="async"></button>
+        <button aria-label="Fiche marché"><img src="img/centinel-marche.webp" alt="" loading="lazy" decoding="async"></button>
+      </div>
+    </div>
+    <div>
+      <span class="ptag">En développement · depuis octobre 2026</span>
+      <h3>Centinel</h3>
+      <p class="role">Conception · Architecture · Développement</p>
+      <p class="desc">Un « cerveau de connaissances » en finance : il collecte et note des sources de données, puis une IA branchée dessus (Grok, Gemini…) produit des prédictions argumentées sur les marchés.</p>
+      <ul class="feats">
+        <li>Collecte, notation et suivi de fraîcheur des sources (sociétés, marchés, institutions)</li>
+        <li>Mémoire d'apprentissage : chaque prédiction est archivée puis analysée pour en tirer des leçons</li>
+        <li>Développé par une équipe de 5 agents IA autonomes : chef de projet, architecte, développeur, relecteur, data scientist</li>
+      </ul>
+      <div class="chips"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Next.js</span><span>TypeScript</span><span>Docker</span><span>LLM multi-fournisseurs</span></div>
+    </div>
+  </article>
+
+  <article class="project rv">
+    <div class="media">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><small>Jeux Roblox · créés par IA</small></div>
+        <div class="shot">
+          <img class="on" src="img/roblox-chocolate.webp" alt="Jeu Roblox Build a Chocolate Factory" decoding="async">
+          <img src="img/roblox-dig.webp" alt="Jeu Roblox Dig to the Core" loading="lazy" decoding="async">
+          <img src="img/roblox-blast.webp" alt="Jeu Roblox Pirate Cannon Blast for Treasure" loading="lazy" decoding="async">
+          <img src="img/roblox-hatch.webp" alt="Jeu Roblox Hatch a Million Chicks" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="thumbs">
+        <button class="on" aria-label="Chocolate Factory"><img src="img/roblox-chocolate.webp" alt="" loading="lazy" decoding="async"></button>
+        <button aria-label="Dig to the Core"><img src="img/roblox-dig.webp" alt="" loading="lazy" decoding="async"></button>
+        <button aria-label="Treasure"><img src="img/roblox-blast.webp" alt="" loading="lazy" decoding="async"></button>
+        <button aria-label="Hatch"><img src="img/roblox-hatch.webp" alt="" loading="lazy" decoding="async"></button>
+      </div>
+    </div>
+    <div>
+      <span class="ptag">En développement · depuis décembre 2026</span>
+      <h3>Studio de jeux Roblox</h3>
+      <p class="role">Logiciel de création automatisée de jeux</p>
+      <p class="desc">Un logiciel de bureau qui gère la production d'un jeu Roblox de A à Z : étude des tendances, conception, développement, tests, puis publication.</p>
+      <ul class="feats">
+        <li>Des agents IA codent les jeux et pilotent Roblox Studio (MCP)</li>
+        <li>Contrôle qualité par captures d'écran et publication automatisée (API Open Cloud)</li>
+        <li>Plusieurs jeux déjà créés en quelques semaines</li>
+      </ul>
+      <div class="chips"><span>Rust</span><span>Luau</span><span>Python</span><span>Roblox Open Cloud</span><span>Agents IA</span><span>MCP</span></div>
+    </div>
+  </article>
+</section>
+
+<section id="experience" class="wrap">
+  <div class="rv">
+    <p class="kicker">Expérience professionnelle</p>
+    <h2>7 ans à livrer<br>des applications métier.</h2>
+    <p class="sub">Comptabilité, santé, ressources humaines : des logiciels utilisés chaque jour par des équipes, en Suisse et en France.</p>
+  </div>
+  <div class="timeline">
+    <div class="job rv">
+      <div class="when">09/2024 – aujourd'hui<em>Genève, Suisse</em></div>
+      <div>
+        <h3>Fidulex <small>· Lead Développeur Full Stack</small></h3>
+        <p class="ctx">Fiduciaire suisse : applications web de comptabilité, de fiscalité et de gestion fiduciaire.</p>
+        <ul>
+          <li>Conception de TaxFlow (gestion fiscale) et de la plateforme Fidulex, de la base de données aux interfaces</li>
+          <li>Serveurs, déploiements et production ; dashboards de suivi financier ; API e-mail et SMS</li>
+          <li>Choix d'architecture, encadrement de développeurs et coordination IT</li>
+        </ul>
+      </div>
+    </div>
+    <div class="job rv">
+      <div class="when">06/2023 – 03/2024<em>Plan-les-Ouates, Suisse</em></div>
+      <div>
+        <h3>Kheops Technologies <small>· Développeur Full Stack</small></h3>
+        <p class="ctx">Éditeur de logiciels de santé : gestion des patients pour cliniques et hôpitaux.</p>
+        <ul>
+          <li>Modules du dossier patient, dont les écrans du bloc opératoire destinés aux chirurgiens</li>
+          <li>Composants réutilisables et résolution de bugs (messages HL7)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="job rv">
+      <div class="when">09/2022 – 05/2023<em>Satigny, Suisse</em></div>
+      <div>
+        <h3>PVSyst <small>· Développeur Full Stack principal</small></h3>
+        <p class="ctx">Éditeur du logiciel de simulation photovoltaïque PVsyst : outil RH interne.</p>
+        <ul>
+          <li>Nouvel ERP RH en Laravel / React : heures, tâches, rôles et permissions, connexion LDAP</li>
+          <li>Base de données MySQL, tableaux de bord et statistiques pour la direction</li>
+        </ul>
+      </div>
+    </div>
+    <div class="job rv">
+      <div class="when">09/2018 – 08/2022<em>Sciez, France</em></div>
+      <div>
+        <h3>MediaSanté <small>· Développeur Full Stack</small></h3>
+        <p class="ctx">Agence de placement de médecins remplaçants.</p>
+        <ul>
+          <li>Refonte de l'ERP interne en Symfony / React : médecins, missions, disponibilités (calendrier)</li>
+          <li>Passerelle de synchronisation entre bases de données, envoi automatisé d'e-mails et de SMS</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="edu rv">
+    <div><b>Licence Concepteur Développeur d'Applications</b><span>MyDigitalSchool, Annecy · 2021</span></div>
+    <div><b>BTS SIO, option SLAM</b><span>ECORIS, Annecy-le-Vieux · 2018</span></div>
+    <div><b>Langues</b><span>Français natif · Anglais B1</span></div>
+  </div>
+</section>
+
+<section id="competences" class="wrap">
+  <div class="rv">
+    <p class="kicker">Compétences</p>
+    <h2>Du serveur à l'interface,<br>avec l'IA comme levier.</h2>
+    <p class="sub">Les outils que j'utilise au quotidien pour concevoir, livrer et faire tourner des applications.</p>
+  </div>
+  <div class="skills">
+    <div class="sk wide rv"><h3><i>✦</i>Intelligence artificielle</h3>
+      <div class="chips"><span>Claude Code</span><span>ChatGPT</span><span>Prompt engineering</span><span>API LLM : Claude, Gemini, Grok, Groq, OpenRouter</span><span>Ollama (modèles locaux)</span><span>Orchestration multi-agents</span><span>Agents autonomes</span><span>MCP</span><span>Analyse de documents par IA</span></div>
+    </div>
+    <div class="sk rv"><h3><i>⌘</i>Langages et données</h3>
+      <div class="chips"><span>PHP</span><span>JavaScript</span><span>TypeScript</span><span>Python</span><span>SQL</span><span>HTML / CSS</span><span>PostgreSQL</span><span>MySQL</span><span>Redis</span></div>
+    </div>
+    <div class="sk rv"><h3><i>◧</i>Frameworks</h3>
+      <div class="chips"><span>Symfony</span><span>Laravel</span><span>React</span><span>Next.js</span><span>React Native</span><span>Vue.js</span><span>Node.js</span><span>FastAPI</span><span>Tailwind CSS</span><span>Three.js</span></div>
+    </div>
+    <div class="sk rv"><h3><i>⚙</i>DevOps et intégrations</h3>
+      <div class="chips"><span>Docker</span><span>Linux / VPS</span><span>Nginx</span><span>CI/CD</span><span>Git</span><span>Stripe</span><span>OAuth / JWT</span><span>LDAP</span><span>Playwright</span><span>Pytest</span><span>Agile / Scrum</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact wrap">
+  <div class="rv">
+    <p class="kicker">Contact</p>
+    <h2>Construisons quelque chose<br><span class="grad">qui sert vraiment.</span></h2>
+    <p class="sub">Disponible pour un poste de développeur Full Stack ou de lead technique à Genève et en Suisse romande.</p>
+    <a class="mail" href="mailto:kurt.cengiz.pro@gmail.com">kurt.cengiz.pro@gmail.com</a>
+    <div class="cta">
+      <a class="btn primary" href="cv.pdf" download="CV-Kurt-Cengiz.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Télécharger le CV</a>
+      <a class="btn" href="https://www.linkedin.com/in/cengiz-kurt-327153151/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.66 0-1.92 1.3-1.92 2.64V21h-4z"/></svg>LinkedIn</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Kurt Cengiz</span><span>Genève · Suisse</span></div></footer>
+
+<dialog id="lb"><button aria-label="Fermer">×</button><img alt=""></dialog>
+
+<script>
+// navigation : bordure au défilement + lien actif
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
+const navLinks=[...document.querySelectorAll('.links a')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>spy.observe(s));
+
+// apparition au défilement
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// compteurs
+const fmt=n=>n.toLocaleString('fr-CH').replace(/[ ’']/g,' ');
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);
+  const el=e.target,end=+el.dataset.count,suf=el.dataset.suffix||'',t0=performance.now(),d=1400;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const step=t=>{const p=Math.min(1,(t-t0)/d),v=Math.round(end*(1-Math.pow(1-p,3)));el.textContent=fmt(v)+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+
+// galeries : miniatures + défilement automatique
+document.querySelectorAll('.media').forEach(m=>{
+  const imgs=[...m.querySelectorAll('.shot img')],btns=[...m.querySelectorAll('.thumbs button')];let i=0,timer;
+  const show=k=>{i=k;imgs.forEach((im,j)=>im.classList.toggle('on',j===k));btns.forEach((b,j)=>b.classList.toggle('on',j===k))};
+  const auto=()=>{clearInterval(timer);if(imgs.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show((i+1)%imgs.length),4500)};
+  btns.forEach((b,k)=>b.addEventListener('click',()=>{show(k);auto()}));
+  m.addEventListener('mouseenter',()=>clearInterval(timer));m.addEventListener('mouseleave',auto);auto();
+  m.querySelector('.shot').addEventListener('click',()=>{const lb=document.getElementById('lb');lb.querySelector('img').src=imgs[i].src;lb.querySelector('img').alt=imgs[i].alt;lb.showModal()});
+});
+const lb=document.getElementById('lb');
+lb.addEventListener('click',e=>{if(e.target!==lb.querySelector('img'))lb.close()});
+</script>
 </body>
-
 </html>
